@@ -70,3 +70,16 @@ L'application sera accessible à l'adresse :
 http://localhost:8000
 ```
 ---
+
+
+### Scripts à disposition :
+
+- start: lance le serveur web de test Symfony
+- test:phpcs: Vérifie le style de code PHP avec PHP CS Fixer
+- fix:phpcs: Corrige le style de code PHP avec PHP CS Fixer
+- test:phpstan: Vérifie le code PHP avec PHPStan
+- test:twigcs: Vérifie le style des fichiers Twig avec Twig CS Fixer
+- fix:twigcs: Corrige le style des fichiers Twig avec Twig CS Fixer
+- test:yaml: Vérifie les fichiers YAML du répertoire config
+- test: Lance tous les scripts de vérification
+- fix: Lance tous les scripts de correction de style

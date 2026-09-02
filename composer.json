@@ -79,6 +79,29 @@
             "assets:install %PUBLIC_DIR%": "symfony-cmd",
             "importmap:install": "symfony-cmd"
         },
+        "start": "symfony serve",
+
+        "test:phpcs": "php-cs-fixer check",
+        "fix:phpcs": "php-cs-fixer fix",
+
+        "test:phpstan": "phpstan analyse",
+
+        "test:twigcs": "twig-cs-fixer lint templates",
+        "fix:twigcs": "twig-cs-fixer lint templates --fix",
+
+        "test:yaml": "php bin/console lint:yaml config",
+
+        "test": [
+            "@test:phpcs",
+            "@test:phpstan",
+            "@test:twigcs",
+            "@test:yaml"
+        ],
+
+        "fix": [
+            "@fix:phpcs",
+            "@fix:twigcs"
+        ],
         "post-install-cmd": [
             "@auto-scripts"
         ],
@@ -86,6 +109,18 @@
             "@auto-scripts"
         ]
     },
+    "scripts-descriptions": {
+        "start": "Lance le serveur web de test Symfony",
+        "test:phpcs": "Vérifie le style de code PHP avec PHP CS Fixer",
+        "fix:phpcs": "Corrige le style de code PHP avec PHP CS Fixer",
+        "test:phpstan": "Vérifie le code PHP avec PHPStan",
+        "test:twigcs": "Vérifie le style des fichiers Twig avec Twig CS Fixer",
+        "fix:twigcs": "Corrige le style des fichiers Twig avec Twig CS Fixer",
+        "test:yaml": "Vérifie les fichiers YAML du répertoire config",
+        "test": "Lance tous les scripts de vérification",
+        "fix": "Lance tous les scripts de correction de style"
+    },
+
     "conflict": {
         "symfony/symfony": "*"
     },
@@ -106,6 +141,7 @@
         "symfony/debug-bundle": "7.4.*",
         "symfony/maker-bundle": "^1.0",
         "symfony/stopwatch": "7.4.*",
-        "symfony/web-profiler-bundle": "7.4.*"
+        "symfony/web-profiler-bundle": "7.4.*",
+        "vincentlanglet/twig-cs-fixer": "^4.1"
     }
 }
