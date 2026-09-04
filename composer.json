@@ -1,9 +1,12 @@
 {
-    "author":
+    "name": "nathan-gross/symfony-for-sale",
+    "description": "Projet Symfony for Sale",
+    "authors": [
         {
             "name": "GROSS Nathan",
             "role": "developper"
-        },
+        }
+    ],
     "type": "project",
     "license": "proprietary",
     "minimum-stability": "stable",
@@ -139,7 +142,7 @@
     "require-dev": {
         "friendsofphp/php-cs-fixer": "^3.95",
         "phpro/grumphp": "*",
-        "phpstan/phpstan": "^2.2",
+        "phpstan/phpstan": "^2.2.13",
         "phpstan/phpstan-doctrine": "^2.0",
         "phpstan/phpstan-symfony": "^2.0",
         "phpunit/phpunit": "^13.3",
