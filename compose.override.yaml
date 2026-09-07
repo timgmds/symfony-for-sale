@@ -10,7 +10,7 @@ services:
       ADMINER_DRIVER: pgsql
       ADMINER_SERVER: database
       ADMINER_USERNAME: app
-      ADMINER_PASSWORD: "app"
+      ADMINER_PASSWORD: 'app'
       ADMINER_DB: app
     ports:
       - "7080:8080"

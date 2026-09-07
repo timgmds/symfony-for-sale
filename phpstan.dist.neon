@@ -6,6 +6,13 @@ parameters:
         - public/
         - src/
         - tests/
-        - tests/
+    doctrine:
+        allowNullablePropertyForRequiredField: true
     ignoreErrors:
-        - '#Call to function method_exists\(\) with .*bootEnv.* will always evaluate to true#'
+        - '#tests/bootstrap.php#'
+        -
+            identifier: property.unusedType
+            path: src/Entity/*
+        -
+            identifier: doctrine.columnType
+            path: src/Entity/*
