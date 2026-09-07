@@ -5,7 +5,7 @@ ___
 ## Auteur
 
 * Nathan Gross
-* Gomes Dos Santos
+* Gomes Dos Santos Timoti
 
 ## Installation / Configuration
 
