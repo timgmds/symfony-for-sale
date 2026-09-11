@@ -13,6 +13,8 @@ grumphp:
                 - 'die('
                 - 'exit('
                 - 'exit;'
+            whitelist_patterns:
+                - '/dump\(\) output/'
 
         git_commit_message:
             enforce_capitalized_subject: false
