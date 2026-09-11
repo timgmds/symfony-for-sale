@@ -90,6 +90,12 @@
             "importmap:install": "symfony-cmd"
         },
         "start": "symfony serve",
+        "db": [
+            "php bin/console doctrine:database:drop --force --if-exists",
+            "php bin/console doctrine:database:create",
+            "php bin/console doctrine:migrations:migrate --no-interaction",
+            "php bin/console doctrine:fixtures:load --no-interaction"
+        ],
 
         "test:phpcs": "php-cs-fixer check",
         "fix:phpcs": "php-cs-fixer fix",
@@ -128,6 +134,7 @@
         "fix:twigcs": "Corrige le style des fichiers Twig avec Twig CS Fixer",
         "test:yaml": "Vérifie les fichiers YAML du répertoire config",
         "test": "Lance tous les scripts de vérification",
+        "db": "Réinitialise la base de données, applique les migrations et charge les fixtures",
         "fix": "Lance tous les scripts de correction de style"
     },
 

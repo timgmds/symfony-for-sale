@@ -49,7 +49,13 @@ php bin/console doctrine:migrations:migrate
 
 ```bash
 php bin/console doctrine:fixtures:load
+
+composer db
+
 ```
+
+db: Réinitialise la base de données, applique les migrations et charge les fixtures
+
 ___
 ### Lancement du projet
 
@@ -84,3 +90,5 @@ http://localhost:8000
 - test:yaml: Vérifie les fichiers YAML du répertoire config
 - test: Lance tous les scripts de vérification
 - fix: Lance tous les scripts de correction de style
+- db: Réinitialise la base de données, applique les migrations et charge les fixtures
+
