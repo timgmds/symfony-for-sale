@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des annonces{% endblock %}
+
+{% block body %}
+    <h1>Liste des annonces</h1>
+
+    <ul>
+        {% for advertisement in advertisements %}
+            <li>
+                <a href="{{ path('app_advertisement_show', {id: advertisement.id}) }}">
+                    {{ advertisement.title }}
+                </a>
+                — créée le {{ advertisement.createdAt|date('d/m/Y H:i') }}
+            </li>
+        {% else %}
+            <li>Aucune annonce disponible.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

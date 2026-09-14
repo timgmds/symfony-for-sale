@@ -1,0 +1,24 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ advertisement.title }}{% endblock %}
+
+{% block body %}
+    <h1>{{ advertisement.title }}</h1>
+
+    <p><strong>Prix :</strong> {{ advertisement.price }} €</p>
+    <p><strong>Localisation :</strong> {{ advertisement.location }}</p>
+    <p><strong>Date de publication :</strong> {{ advertisement.createdAt|date('d/m/Y H:i') }}</p>
+
+    {% if advertisement.updatedAt %}
+        <p><strong>Dernière mise à jour :</strong> {{ advertisement.updatedAt|date('d/m/Y H:i') }}</p>
+    {% endif %}
+
+    <div>
+        <h2>Description</h2>
+        <p>{{ advertisement.description|nl2br }}</p>
+    </div>
+
+    <p>
+        <a href="{{ path('app_advertisement_index') }}">Retour à la liste des annonces</a>
+    </p>
+{% endblock %}

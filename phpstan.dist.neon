@@ -8,8 +8,11 @@ parameters:
         - tests/
     doctrine:
         allowNullablePropertyForRequiredField: true
+    reportUnmatchedIgnoredErrors: false
     ignoreErrors:
-        - '#tests/bootstrap.php#'
+        -
+            identifier: function.alreadyNarrowedType
+            path: tests/bootstrap.php
         -
             identifier: property.unusedType
             path: src/Entity/*
