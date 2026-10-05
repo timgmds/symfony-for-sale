@@ -4,7 +4,11 @@
 
 {% block body %}
     <h1>{{ advertisement.title }}</h1>
-    <a href="{{ path('app_advertisement_edit', {id: advertisement.id}) }}" class="btn btn-warning">Modifier</a>
+
+    <div class="d-flex gap-2 mb-4">
+        <a href="{{ path('app_advertisement_edit', {id: advertisement.id}) }}" class="btn btn-warning">Modifier</a>
+        {{ include('advertisement/_delete_form.html.twig') }}
+    </div>
 
     <p><strong>Prix :</strong> {{ advertisement.price }} €</p>
     <p><strong>Localisation :</strong> {{ advertisement.location }}</p>
@@ -19,8 +23,7 @@
         <p>{{ advertisement.description|nl2br }}</p>
     </div>
 
-    <p>
-
+    <p class="mt-4">
         <a href="{{ path('app_advertisement_index') }}">Retour à la liste des annonces</a>
     </p>
 {% endblock %}

@@ -67,4 +67,15 @@ final class AdvertisementController extends AbstractController
             'form' => $form,
         ]);
     }
+
+    #[Route('/{id}', name: 'app_advertisement_delete', requirements: ['id' => '\d+'], methods: ['POST'])]
+    public function delete(Request $request, Advertisement $advertisement, EntityManagerInterface $entityManager): Response
+    {
+        if ($this->isCsrfTokenValid('delete'.$advertisement->getId(), $request->getPayload()->getString('_token'))) {
+            $entityManager->remove($advertisement);
+            $entityManager->flush();
+        }
+
+        return $this->redirectToRoute('app_advertisement_index', [], Response::HTTP_SEE_OTHER);
+    }
 }
