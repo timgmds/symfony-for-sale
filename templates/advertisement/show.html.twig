@@ -4,6 +4,7 @@
 
 {% block body %}
     <h1>{{ advertisement.title }}</h1>
+    <a href="{{ path('app_advertisement_edit', {id: advertisement.id}) }}" class="btn btn-warning">Modifier</a>
 
     <p><strong>Prix :</strong> {{ advertisement.price }} €</p>
     <p><strong>Localisation :</strong> {{ advertisement.location }}</p>
@@ -19,6 +20,7 @@
     </div>
 
     <p>
+
         <a href="{{ path('app_advertisement_index') }}">Retour à la liste des annonces</a>
     </p>
 {% endblock %}
