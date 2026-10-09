@@ -24,6 +24,7 @@ final class AdvertisementFactory extends PersistentProxyObjectFactory
             'location' => self::faker()->city(),
             'createdAt' => \DateTimeImmutable::createFromMutable(self::faker()->dateTimeBetween('-2 months', 'now')),
             'updatedAt' => null,
+            'category' => CategoryFactory::new(),
         ];
     }
 }
