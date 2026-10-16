@@ -41,4 +41,15 @@ class AdvertisementRepository extends ServiceEntityRepository
             ->orderBy('a.createdAt', 'DESC')
             ->getQuery();
     }
+
+    public function findOneByIdWithCategory(int $id): ?Advertisement
+    {
+        return $this->createQueryBuilder('a')
+            ->addSelect('c')
+            ->innerJoin('a.category', 'c')
+            ->where('a.id = :id')
+            ->setParameter('id', $id)
+            ->getQuery()
+            ->getOneOrNullResult();
+    }
 }

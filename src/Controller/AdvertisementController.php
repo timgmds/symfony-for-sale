@@ -7,6 +7,7 @@ use App\Form\AdvertisementType;
 use App\Repository\AdvertisementRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Knp\Component\Pager\PaginatorInterface;
+use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -53,16 +54,20 @@ final class AdvertisementController extends AbstractController
     }
 
     #[Route('/{id}', name: 'app_advertisement_show', requirements: ['id' => '\d+'], methods: ['GET'])]
-    public function show(Advertisement $advertisement): Response
-    {
+    public function show(
+        #[MapEntity(expr: 'repository.findOneByIdWithCategory(id)')] Advertisement $advertisement,
+    ): Response {
         return $this->render('advertisement/show.html.twig', [
             'advertisement' => $advertisement,
         ]);
     }
 
     #[Route('/{id}/edit', name: 'app_advertisement_edit', requirements: ['id' => '\d+'], methods: ['GET', 'POST'])]
-    public function edit(Request $request, Advertisement $advertisement, EntityManagerInterface $entityManager): Response
-    {
+    public function edit(
+        Request $request,
+        #[MapEntity(expr: 'repository.findOneByIdWithCategory(id)')] Advertisement $advertisement,
+        EntityManagerInterface $entityManager,
+    ): Response {
         $form = $this->createForm(AdvertisementType::class, $advertisement);
         $form->handleRequest($request);
 
