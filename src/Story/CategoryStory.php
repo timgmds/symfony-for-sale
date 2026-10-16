@@ -25,11 +25,11 @@ final class CategoryStory extends Story
 
         $names = array_map('trim', $lines);
 
-        // State : la première catégorie, sans annonce
+        // State
         $first = array_shift($names);
         $this->addState('category_without_advertisement', CategoryFactory::createOne(['name' => $first]));
 
-        // Pool : toutes les autres catégories
+        // Pool
         $this->addToPool('categories', CategoryFactory::createSequence(
             array_map(static fn (string $name): array => ['name' => $name], $names)
         ));
