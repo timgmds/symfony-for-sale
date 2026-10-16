@@ -7,8 +7,8 @@
         <a href="{{ path('app_advertisement_new') }}" class="btn btn-success">Créer une nouvelle annonce</a>
     </div>
 
-    {% include 'advertisement/_list.html.twig' with {
+    {{ include('advertisement/_list.html.twig', {
         title: 'Toutes les annonces',
-        advertisements: advertisements
-    } %}
+        advertisements: advertisements,
+    }) }}
 {% endblock %}

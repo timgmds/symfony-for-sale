@@ -3,8 +3,8 @@
 {% block title %}{{ category.name }}{% endblock %}
 
 {% block body %}
-    {% include 'advertisement/_list.html.twig' with {
+    {{ include('advertisement/_list.html.twig', {
         title: 'Annonces : ' ~ category.name,
-        advertisements: category.advertisements
-    } %}
+        advertisements: category.advertisements,
+    }) }}
 {% endblock %}
