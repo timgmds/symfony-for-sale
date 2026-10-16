@@ -3,39 +3,12 @@
 {% block title %}Liste des annonces{% endblock %}
 
 {% block body %}
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1 class="h2 mb-0">Toutes les annonces</h1>
-        <a href="{{ path('app_advertisement_new') }}" class="btn btn-success mb-3">Créer une nouvelle annonce</a>
+    <div class="text-end mb-3">
+        <a href="{{ path('app_advertisement_new') }}" class="btn btn-success">Créer une nouvelle annonce</a>
     </div>
 
-    {# Grille Bootstrap pour la liste des annonces #}
-    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
-        {% for advert in advertisements %}
-            <div class="col">
-                {# Carte d'annonce Bootstrap #}
-                <div class="card h-100 shadow-sm border-0">
-                    <div class="card-body">
-                        <h5 class="card-title text-primary">{{ advert.title }}</h5>
-                        <p class="card-text text-secondary">
-                            {{ advert.description|length > 100 ? advert.description|slice(0, 100) ~ '...' : advert.description }}
-                        </p>
-                    </div>
-                    <div class="card-footer bg-white border-top-0 d-flex justify-content-between align-items-center">
-                        <a href="{{ path('app_advertisement_show', {id: advert.id}) }}" class="btn btn-outline-primary btn-sm">
-                            Voir l'annonce
-                        </a>
-                        {% if advert.createdAt is defined and advert.createdAt is not null %}
-                            <small class="text-muted">{{ advert.createdAt|date('d/m/Y') }}</small>
-                        {% endif %}
-                    </div>
-                </div>
-            </div>
-        {% else %}
-            <div class="col-12">
-                <div class="alert alert-info mb-0" role="alert">
-                    Aucune annonce n'est disponible pour le moment.
-                </div>
-            </div>
-        {% endfor %}
-    </div>
+    {% include 'advertisement/_list.html.twig' with {
+        title: 'Toutes les annonces',
+        advertisements: advertisements
+    } %}
 {% endblock %}

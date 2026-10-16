@@ -1,0 +1,10 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ category.name }}{% endblock %}
+
+{% block body %}
+    {% include 'advertisement/_list.html.twig' with {
+        title: 'Annonces : ' ~ category.name,
+        advertisements: category.advertisements
+    } %}
+{% endblock %}
