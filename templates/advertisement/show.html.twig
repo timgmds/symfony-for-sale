@@ -5,6 +5,10 @@
 {% block body %}
     <h1>{{ advertisement.title }}</h1>
 
+    <a href="{{ path('app_category_show', {id: advertisement.category.id}) }}"
+       class="badge text-bg-primary text-decoration-none mb-3">
+        {{ advertisement.category.name }}
+    </a>
     <div class="d-flex gap-2 mb-4">
         <a href="{{ path('app_advertisement_edit', {id: advertisement.id}) }}" class="btn btn-warning">Modifier</a>
         {{ include('advertisement/_delete_form.html.twig') }}
