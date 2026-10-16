@@ -14,10 +14,18 @@ use Symfony\Component\Routing\Attribute\Route;
 final class CategoryController extends AbstractController
 {
     #[Route('/category', name: 'app_category')]
-    public function index(CategoryRepository $categoryRepository): Response
-    {
+    public function index(
+        CategoryRepository $categoryRepository,
+        PaginatorInterface $paginator,
+        #[MapQueryParameter(filter: \FILTER_VALIDATE_INT, options: ['min_range' => 1])] int $page = 1,
+    ): Response {
+        $categories = $paginator->paginate(
+            $categoryRepository->queryAllOrderedByName(),
+            $page,
+        );
+
         return $this->render('category/index.html.twig', [
-            'categories' => $categoryRepository->findBy([], ['name' => 'ASC']),
+            'categories' => $categories,
         ]);
     }
 

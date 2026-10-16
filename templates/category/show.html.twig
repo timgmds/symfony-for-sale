@@ -5,6 +5,6 @@
 {% block body %}
     {{ include('advertisement/_list.html.twig', {
         title: 'Annonces : ' ~ category.name,
-        advertisements: category.advertisements,
+        advertisements: advertisements,
     }) }}
 {% endblock %}
