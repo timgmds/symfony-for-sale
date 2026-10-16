@@ -46,6 +46,7 @@ class Advertisement
 
     #[ORM\ManyToOne(inversedBy: 'advertisements')]
     #[ORM\JoinColumn(nullable: false)]
+    #[Assert\NotNull]
     private ?Category $category = null;
 
     public function getId(): ?int
