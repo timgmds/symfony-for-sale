@@ -6,19 +6,29 @@ use App\Entity\Advertisement;
 use App\Form\AdvertisementType;
 use App\Repository\AdvertisementRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
 use Symfony\Component\Routing\Attribute\Route;
 
 #[Route('/advertisement')]
 final class AdvertisementController extends AbstractController
 {
     #[Route('', name: 'app_advertisement_index', methods: ['GET'])]
-    public function index(AdvertisementRepository $advertisementRepository): Response
-    {
+    public function index(
+        AdvertisementRepository $advertisementRepository,
+        PaginatorInterface $paginator,
+        #[MapQueryParameter(filter: \FILTER_VALIDATE_INT, options: ['min_range' => 1])] int $page = 1,
+    ): Response {
+        $advertisements = $paginator->paginate(
+            $advertisementRepository->queryAllOrderedByDateWithCategory(),
+            $page,
+        );
+
         return $this->render('advertisement/index.html.twig', [
-            'advertisements' => $advertisementRepository->findAllOrderedByDateWithCategory(),
+            'advertisements' => $advertisements,
         ]);
     }
 
