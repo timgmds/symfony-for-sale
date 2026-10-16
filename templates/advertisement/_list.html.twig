@@ -7,6 +7,10 @@
             {# Carte d'annonce Bootstrap #}
             <div class="card h-100 shadow-sm border-0">
                 <div class="card-body">
+                    <a href="{{ path('app_category_show', {id: advert.category.id}) }}"
+                       class="badge text-bg-primary text-decoration-none mb-2">
+                        {{ advert.category.name }}
+                    </a>
                     <h5 class="card-title text-primary">{{ advert.title }}</h5>
                     <p class="card-text text-secondary">
                         {{ advert.description|length > 100 ? advert.description|slice(0, 100) ~ '...' : advert.description }}
