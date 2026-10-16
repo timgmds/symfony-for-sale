@@ -19,9 +19,11 @@ class AdvertisementRepository extends ServiceEntityRepository
     /**
      * @return Advertisement[]
      */
-    public function findAllOrderedByDate(): array
+    public function findAllOrderedByDateWithCategory(): array
     {
         return $this->createQueryBuilder('a')
+            ->addSelect('c')
+            ->innerJoin('a.category', 'c')
             ->orderBy('a.createdAt', 'DESC')
             ->getQuery()
             ->getResult();
