@@ -4,7 +4,11 @@
     "authors": [
         {
             "name": "GROSS Nathan",
-            "role": "developper"
+            "role": "developer"
+        },
+        {
+            "name": "GOMES DOS SANTOS Timoti",
+            "role": "developer"
         }
     ],
     "type": "project",
@@ -91,7 +95,10 @@
             "assets:install %PUBLIC_DIR%": "symfony-cmd",
             "importmap:install": "symfony-cmd"
         },
-        "start": "symfony serve",
+        "start": [
+            "Composer\\Config::disableProcessTimeout",
+            "symfony serve"
+        ],
         "db": [
             "php bin/console doctrine:database:drop --force --if-exists",
             "php bin/console doctrine:database:create",
@@ -152,7 +159,7 @@
     "require-dev": {
         "doctrine/doctrine-fixtures-bundle": "^4.3.1",
         "friendsofphp/php-cs-fixer": "^3.95.25",
-        "phpro/grumphp": ">=2.23",
+        "phpro/grumphp": "^2.23",
         "phpstan/extension-installer": "^1.4.3",
         "phpstan/phpstan": "^2.2.14",
         "phpstan/phpstan-doctrine": "^2.0.28",
