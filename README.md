@@ -68,7 +68,8 @@ L'interface Adminer est accessible sur http://localhost:7080
 - `test:twigcs` : vérifie le style des fichiers Twig avec Twig CS Fixer
 - `fix:twigcs` : corrige le style des fichiers Twig avec Twig CS Fixer
 - `test:yaml` : vérifie les fichiers YAML du répertoire `config`
-- `test` : lance tous les scripts de vérification
+- `test:codeception` : recrée la base de données de test et lance les tests Codeception
+- `test` : lance tous les scripts de vérification et codecption
 - `fix` : lance tous les scripts de correction de style
 
 ### Qualité de code

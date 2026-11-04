@@ -6,6 +6,9 @@ parameters:
         - public/
         - src/
         - tests/
+    excludePaths:
+        analyse:
+            - tests/Support/_generated
     doctrine:
         allowNullablePropertyForRequiredField: true
     reportUnmatchedIgnoredErrors: false
