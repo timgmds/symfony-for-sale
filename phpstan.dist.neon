@@ -23,3 +23,6 @@ parameters:
         -
             identifier: doctrine.columnType
             path: src/Entity/*
+        -
+            identifier: method.unused
+            path: tests/Application/*Cest.php

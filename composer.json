@@ -123,7 +123,8 @@
             "codecept clean",
             "php bin/console doctrine:database:drop --force --env=test",
             "php bin/console doctrine:schema:create --env=test",
-            "codecept run"
+            "codecept run --group available",
+            "codecept run --skip-group available"
         ],
 
         "test": [
@@ -153,7 +154,7 @@
         "test:twigcs": "Vérifie le style des fichiers Twig avec Twig CS Fixer",
         "fix:twigcs": "Corrige le style des fichiers Twig avec Twig CS Fixer",
         "test:yaml": "Vérifie les fichiers YAML du répertoire config",
-        "test:codeception": "Recrée la base de données de test et lance les tests Codeception",
+        "test:codeception": "Recrée la base de données de test, lance les tests de fumée puis les autres tests Codeception",
         "test": "Lance tous les scripts de vérification",
         "db": "Réinitialise la base de données, applique les migrations et charge les fixtures",
         "fix": "Lance tous les scripts de correction de style"
