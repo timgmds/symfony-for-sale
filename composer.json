@@ -149,7 +149,7 @@
         "start": "Lance le serveur web de test Symfony",
         "test:phpcs": "Vérifie le style de code PHP avec PHP CS Fixer",
         "fix:phpcs": "Corrige le style de code PHP avec PHP CS Fixer",
-        "test:phpstan": "Vérifie le code PHP avec PHPStan",
+        "test:phpstan": "Génère les classes Actor de Codeception puis vérifie le code PHP avec PHPStan",
         "test:twigcs": "Vérifie le style des fichiers Twig avec Twig CS Fixer",
         "fix:twigcs": "Corrige le style des fichiers Twig avec Twig CS Fixer",
         "test:yaml": "Vérifie les fichiers YAML du répertoire config",

@@ -14,7 +14,7 @@ class AdvertisementFixtures extends Fixture implements DependentFixtureInterface
     public function load(ObjectManager $manager): void
     {
         AdvertisementFactory::createMany(
-            50,
+            500,
             static fn (): array => ['category' => CategoryStory::getRandom('categories')]
         );
     }

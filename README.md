@@ -64,12 +64,12 @@ L'interface Adminer est accessible sur http://localhost:7080
 - `db` : supprime et recrée la base de données, applique les migrations et charge les données factices
 - `test:phpcs` : vérifie le style de code PHP avec PHP CS Fixer
 - `fix:phpcs` : corrige le style de code PHP avec PHP CS Fixer
-- `test:phpstan` : vérifie le code PHP avec PHPStan
+- `test:phpstan` : génère les classes Actor de Codeception puis vérifie le code PHP avec PHPStan
 - `test:twigcs` : vérifie le style des fichiers Twig avec Twig CS Fixer
 - `fix:twigcs` : corrige le style des fichiers Twig avec Twig CS Fixer
 - `test:yaml` : vérifie les fichiers YAML du répertoire `config`
 - `test:codeception` : recrée la base de données de test et lance les tests Codeception
-- `test` : lance tous les scripts de vérification et codecption
+- `test` : lance tous les scripts de vérification et Codeception
 - `fix` : lance tous les scripts de correction de style
 
 ### Qualité de code
