@@ -106,10 +106,13 @@
             "php bin/console doctrine:fixtures:load --no-interaction"
         ],
 
-        "test:phpcs": "php-cs-fixer check",
+        "test:phpcs": "php-cs-fixer check --show-progress=none",
         "fix:phpcs": "php-cs-fixer fix",
 
-        "test:phpstan": "phpstan analyse",
+        "test:phpstan": [
+            "codecept build",
+            "phpstan analyse"
+        ],
 
         "test:twigcs": "twig-cs-fixer lint templates",
         "fix:twigcs": "twig-cs-fixer lint templates --fix",
