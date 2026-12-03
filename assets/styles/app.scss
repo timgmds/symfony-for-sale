@@ -1,3 +1,5 @@
+@import 'functions';
+
 // Thème généré sur https://huemint.com/bootstrap-plus/
 $primary: #15455b;
 $secondary: #058b7f;
@@ -8,8 +10,57 @@ $danger: #fc0115;
 $light: #d8e5f5;
 $dark: #000100;
 
-// $accent1: #bed330;
+$accent1: #bed330;
 // $accent2: #ec2c39;
 // $accent3: #fb6050;
 
-@import 'bootstrap';
+@import 'variables';
+@import 'variables-dark';
+
+$theme-colors: map-merge($theme-colors, ('accent1': $accent1));
+
+@import 'maps';
+@import 'mixins';
+@import 'utilities';
+
+$theme-colors-text: map-merge($theme-colors-text, ('accent1': shade-color($accent1, 60%)));
+$theme-colors-bg-subtle: map-merge($theme-colors-bg-subtle, ('accent1': tint-color($accent1, 80%)));
+$theme-colors-border-subtle: map-merge($theme-colors-border-subtle, ('accent1': tint-color($accent1, 60%)));
+
+$theme-colors-text-dark: map-merge($theme-colors-text-dark, ('accent1': tint-color($accent1, 40%)));
+$theme-colors-bg-subtle-dark: map-merge($theme-colors-bg-subtle-dark, ('accent1': shade-color($accent1, 80%)));
+$theme-colors-border-subtle-dark: map-merge($theme-colors-border-subtle-dark, ('accent1': shade-color($accent1, 40%)));
+
+@import 'root';
+@import 'reboot';
+@import 'type';
+@import 'images';
+@import 'containers';
+@import 'grid';
+@import 'tables';
+@import 'forms';
+@import 'buttons';
+@import 'transitions';
+@import 'dropdown';
+@import 'button-group';
+@import 'nav';
+@import 'navbar';
+@import 'card';
+@import 'accordion';
+@import 'breadcrumb';
+@import 'pagination';
+@import 'badge';
+@import 'alert';
+@import 'progress';
+@import 'list-group';
+@import 'close';
+@import 'toasts';
+@import 'modal';
+@import 'tooltip';
+@import 'popover';
+@import 'carousel';
+@import 'spinners';
+@import 'offcanvas';
+@import 'placeholders';
+@import 'helpers';
+@import 'utilities/api';
