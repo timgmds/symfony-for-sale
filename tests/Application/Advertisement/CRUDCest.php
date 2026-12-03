@@ -80,14 +80,17 @@ final class CRUDCest
     {
         $category = CategoryFactory::createOne(['name' => 'Informatique']);
         $newCategory = CategoryFactory::createOne(['name' => 'Téléphonie']);
+        $owner = UserFactory::createOne();
         $advertisement = AdvertisementFactory::createOne([
             'title' => 'Ordinateur portable récent',
             'description' => 'Ordinateur portable en très bon état, peu servi.',
             'price' => 450,
             'location' => 'Reims',
             'category' => $category,
+            'owner' => $owner,
         ]);
 
+        $I->amLoggedInAs($owner);
         $I->amOnPage('/advertisement/'.$advertisement->getId().'/edit');
 
         $I->seeResponseCodeIsSuccessful();
@@ -116,14 +119,42 @@ final class CRUDCest
 
     public function delete(ApplicationTester $I): void
     {
-        $advertisement = AdvertisementFactory::createOne();
+        $owner = UserFactory::createOne();
+        $advertisement = AdvertisementFactory::createOne(['owner' => $owner]);
         $id = $advertisement->getId();
 
+        $I->amLoggedInAs($owner);
         $I->amOnPage('/advertisement/'.$id);
         $I->click('Supprimer');
 
         $I->seeResponseCodeIsSuccessful();
         $I->seeCurrentRouteIs('app_advertisement_index');
         $I->dontSeeInRepository(Advertisement::class, ['id' => $id]);
+    }
+
+    public function editByAnotherUserIsForbidden(ApplicationTester $I): void
+    {
+        $advertisement = AdvertisementFactory::createOne();
+
+        $I->amLoggedInAs(UserFactory::createOne());
+        $I->amOnPage('/advertisement/'.$advertisement->getId());
+        $I->dontSee('Modifier', '.btn');
+
+        $I->amOnPage('/advertisement/'.$advertisement->getId().'/edit');
+        $I->seeResponseCodeIs(403);
+    }
+
+    public function deleteByAnotherUserIsForbidden(ApplicationTester $I): void
+    {
+        $advertisement = AdvertisementFactory::createOne();
+        $id = $advertisement->getId();
+
+        $I->amLoggedInAs(UserFactory::createOne());
+        $I->amOnPage('/advertisement/'.$id);
+        $I->dontSee('Supprimer', 'button');
+
+        $I->sendAjaxPostRequest('/advertisement/'.$id, ['_token' => 'invalid']);
+        $I->seeResponseCodeIs(403);
+        $I->seeInRepository(Advertisement::class, ['id' => $id]);
     }
 }

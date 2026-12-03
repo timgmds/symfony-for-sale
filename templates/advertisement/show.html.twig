@@ -14,8 +14,12 @@
         {{ advertisement.owner.firstname }}
     </a>
     <div class="d-flex gap-2 mb-4">
-        <a href="{{ path('app_advertisement_edit', {id: advertisement.id}) }}" class="btn btn-warning">Modifier</a>
-        {{ include('advertisement/_delete_form.html.twig') }}
+        {% if is_granted('ADVERTISEMENT_EDIT', advertisement) %}
+            <a href="{{ path('app_advertisement_edit', {id: advertisement.id}) }}" class="btn btn-warning">Modifier</a>
+        {% endif %}
+        {% if is_granted('ADVERTISEMENT_DELETE', advertisement) %}
+            {{ include('advertisement/_delete_form.html.twig') }}
+        {% endif %}
     </div>
 
     <p><strong>Prix :</strong> {{ advertisement.price }} €</p>

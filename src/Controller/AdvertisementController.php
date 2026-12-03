@@ -5,6 +5,7 @@ namespace App\Controller;
 use App\Entity\Advertisement;
 use App\Form\AdvertisementType;
 use App\Repository\AdvertisementRepository;
+use App\Security\Voter\AdvertisementVoter;
 use Doctrine\ORM\EntityManagerInterface;
 use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
@@ -68,6 +69,7 @@ final class AdvertisementController extends AbstractController
     }
 
     #[Route('/{id}/edit', name: 'app_advertisement_edit', requirements: ['id' => '\d+'], methods: ['GET', 'POST'])]
+    #[IsGranted(AdvertisementVoter::EDIT, 'advertisement')]
     public function edit(
         Request $request,
         #[MapEntity(expr: 'repository.findOneByIdWithCategory(id)')] Advertisement $advertisement,
@@ -89,6 +91,7 @@ final class AdvertisementController extends AbstractController
     }
 
     #[Route('/{id}', name: 'app_advertisement_delete', requirements: ['id' => '\d+'], methods: ['POST'])]
+    #[IsGranted(AdvertisementVoter::DELETE, 'advertisement')]
     public function delete(Request $request, Advertisement $advertisement, EntityManagerInterface $entityManager): Response
     {
         if ($this->isCsrfTokenValid('delete'.$advertisement->getId(), $request->getPayload()->getString('_token'))) {
