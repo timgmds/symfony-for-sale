@@ -35,6 +35,10 @@
                 <input class="form-control me-2" type="search" name="search" value="{{ app.request.query.get('search') }}" placeholder="Rechercher une annonce" aria-label="Rechercher une annonce">
                 <button class="btn btn-outline-light" type="submit" aria-label="Rechercher"><i class="bi bi-search"></i></button>
             </form>
+            <div class="d-flex gap-2 ms-lg-3 mt-2 mt-lg-0">
+                <a class="btn btn-outline-light" href="{{ path('app_login') }}">Connexion</a>
+                <a class="btn btn-outline-light" href="{{ path('app_logout') }}">Déconnexion</a>
+            </div>
         </div>
     </div>
 </nav>
