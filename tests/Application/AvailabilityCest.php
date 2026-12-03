@@ -27,6 +27,7 @@ final class AvailabilityCest
         $I->amOnPage(strtr($example['url'], [
             '{advertisement}' => (string) $advertisement->getId(),
             '{category}' => (string) $category->getId(),
+            '{user}' => (string) $advertisement->getOwner()?->getId(),
         ]));
 
         $I->seeResponseCodeIsSuccessful();
@@ -47,6 +48,7 @@ final class AvailabilityCest
             ['url' => '/category/{category}'],
             ['url' => '/login'],
             ['url' => '/logout'],
+            ['url' => '/user/{user}/advertisements'],
         ];
     }
 }

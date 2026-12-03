@@ -1,0 +1,12 @@
+{% extends 'base.html.twig' %}
+
+{% set page_title = app.user is same as(user) ? 'Mes annonces' : 'Annonces de ' ~ user.firstname %}
+
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block body %}
+    {{ include('advertisement/_list.html.twig', {
+        title: page_title,
+        advertisements: advertisements,
+    }) }}
+{% endblock %}

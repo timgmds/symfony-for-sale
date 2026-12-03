@@ -4,6 +4,7 @@ namespace App\Repository;
 
 use App\Entity\Advertisement;
 use App\Entity\Category;
+use App\Entity\User;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\Query;
 use Doctrine\Persistence\ManagerRegistry;
@@ -35,6 +36,20 @@ class AdvertisementRepository extends ServiceEntityRepository
         }
 
         return $queryBuilder->getQuery();
+    }
+
+    /**
+     * @return Query<int, Advertisement>
+     */
+    public function queryByOwnerOrderedByDateWithCategory(User $owner): Query
+    {
+        return $this->createQueryBuilder('a')
+            ->addSelect('c')
+            ->innerJoin('a.category', 'c')
+            ->where('a.owner = :owner')
+            ->setParameter('owner', $owner)
+            ->orderBy('a.createdAt', 'DESC')
+            ->getQuery();
     }
 
     /**
