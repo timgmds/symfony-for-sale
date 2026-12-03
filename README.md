@@ -47,6 +47,19 @@ Créez un fichier `.env.local` uniquement si votre configuration diffère.
 composer db
 ```
 
+### Utilisateurs factices
+
+Tous les utilisateurs factices ont le mot de passe `test`.
+
+| Email                | Prénom | Nom     | Rôle           |
+|----------------------|--------|---------|----------------|
+| `admin@example.com`  | Admin  | Example | administrateur |
+| `admin2@example.com` | Admin2 | Example | administrateur |
+| `user@example.com`   | User   | Example | utilisateur    |
+| `user2@example.com`  | User2  | Example | utilisateur    |
+
+10 utilisateurs aléatoires sont également créés.
+
 ### Lancement du projet
 
 ```bash
