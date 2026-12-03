@@ -46,6 +46,7 @@ class RegistrationController extends AbstractController
             $entityManager->flush();
 
             $this->eventDispatcher->dispatch(new UserRegisteredEvent($user));
+            $this->addFlash('success', 'Votre inscription a bien été prise en compte. Un email de confirmation vous a été envoyé.');
 
             return $security->login($user, 'form_login', 'main');
         }
@@ -74,15 +75,14 @@ class RegistrationController extends AbstractController
         try {
             $this->emailVerifier->handleEmailConfirmation($request, $user);
         } catch (VerifyEmailExceptionInterface $exception) {
-            $this->addFlash('verify_email_error', $translator->trans($exception->getReason(), [], 'VerifyEmailBundle'));
+            $this->addFlash('error', $translator->trans($exception->getReason(), [], 'VerifyEmailBundle'));
 
             return $this->redirectToRoute('app_register');
         }
 
-        // @TODO Change the redirect on success and handle or remove the flash message in your templates
         $this->addFlash('success', 'Votre adresse email a été vérifiée.');
 
-        return $this->redirectToRoute('app_register');
+        return $this->redirectToRoute('app_home');
     }
 
     #[Route('/register/validate-mail', name: 'app_validate_user_mail', methods: ['GET', 'POST'])]
@@ -101,6 +101,7 @@ class RegistrationController extends AbstractController
 
         if ($form->isSubmitted()) {
             $this->eventDispatcher->dispatch(new UserConfirmationEmailNotReceivedEvent($user));
+            $this->addFlash('success', 'Un nouvel email de confirmation vous a été envoyé.');
 
             return $this->redirectToRoute('app_home');
         }

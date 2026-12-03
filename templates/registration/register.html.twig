@@ -3,10 +3,6 @@
 {% block title %}Inscription{% endblock %}
 
 {% block body %}
-    {% for flash_error in app.flashes('verify_email_error') %}
-        <div class="alert alert-danger" role="alert">{{ flash_error }}</div>
-    {% endfor %}
-
     <div class="mx-auto" style="max-width: 400px;">
         <h1 class="h3 mb-3">Inscription</h1>
 
