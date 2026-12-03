@@ -33,7 +33,7 @@
             </ul>
             <form class="d-flex" role="search" action="{{ path('app_advertisement_index') }}" method="get">
                 <input class="form-control me-2" type="search" name="search" value="{{ app.request.query.get('search') }}" placeholder="Rechercher une annonce" aria-label="Rechercher une annonce">
-                <button class="btn btn-outline-light" type="submit">Rechercher</button>
+                <button class="btn btn-outline-light" type="submit" aria-label="Rechercher"><i class="bi bi-search"></i></button>
             </form>
         </div>
     </div>
