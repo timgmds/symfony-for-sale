@@ -50,6 +50,7 @@ final class AvailabilityCest
             ['url' => '/logout'],
             ['url' => '/user/{user}/advertisements'],
             ['url' => '/register'],
+            ['url' => '/register/validate-mail'],
         ];
     }
 }

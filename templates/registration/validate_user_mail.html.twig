@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Confirmation de l'adresse email{% endblock %}
+
+{% block body %}
+    <div class="mx-auto" style="max-width: 500px;">
+        <h1 class="h3 mb-3">Confirmez votre adresse email</h1>
+
+        <p>
+            Un email de confirmation a été envoyé à {{ app.user.userIdentifier }}.
+            Cliquez sur le lien qu'il contient pour valider votre inscription.
+        </p>
+
+        {{ form_start(form) }}
+            <button type="submit" class="btn btn-primary">Renvoyer l'email de confirmation</button>
+        {{ form_end(form) }}
+    </div>
+{% endblock %}
