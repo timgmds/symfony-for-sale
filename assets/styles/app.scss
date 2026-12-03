@@ -64,3 +64,12 @@ $theme-colors-border-subtle-dark: map-merge($theme-colors-border-subtle-dark, ('
 @import 'placeholders';
 @import 'helpers';
 @import 'utilities/api';
+
+.list-group-item:nth-child(even) {
+    @extend .bg-primary-subtle;
+}
+
+.badge {
+    @extend .fs-6;
+    @extend .fw-normal;
+}
