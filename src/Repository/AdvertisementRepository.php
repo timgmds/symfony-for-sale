@@ -21,13 +21,20 @@ class AdvertisementRepository extends ServiceEntityRepository
     /**
      * @return Query<int, Advertisement>
      */
-    public function queryAllOrderedByDateWithCategory(): Query
+    public function queryAllOrderedByDateWithCategory(string $search = ''): Query
     {
-        return $this->createQueryBuilder('a')
+        $queryBuilder = $this->createQueryBuilder('a')
             ->addSelect('c')
             ->innerJoin('a.category', 'c')
-            ->orderBy('a.createdAt', 'DESC')
-            ->getQuery();
+            ->orderBy('a.createdAt', 'DESC');
+
+        if ('' !== $search) {
+            $queryBuilder
+                ->where('LOWER(a.title) LIKE :search OR LOWER(a.description) LIKE :search')
+                ->setParameter('search', '%'.mb_strtolower($search).'%');
+        }
+
+        return $queryBuilder->getQuery();
     }
 
     /**

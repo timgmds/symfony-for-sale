@@ -22,14 +22,17 @@ final class AdvertisementController extends AbstractController
         AdvertisementRepository $advertisementRepository,
         PaginatorInterface $paginator,
         #[MapQueryParameter(filter: \FILTER_VALIDATE_INT, options: ['min_range' => 1])] int $page = 1,
+        #[MapQueryParameter] string $search = '',
     ): Response {
+        $search = trim($search);
         $advertisements = $paginator->paginate(
-            $advertisementRepository->queryAllOrderedByDateWithCategory(),
+            $advertisementRepository->queryAllOrderedByDateWithCategory($search),
             $page,
         );
 
         return $this->render('advertisement/index.html.twig', [
             'advertisements' => $advertisements,
+            'search' => $search,
         ]);
     }
 
