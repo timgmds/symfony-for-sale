@@ -7,6 +7,7 @@ namespace App\Tests\Application\Advertisement;
 use App\Entity\Advertisement;
 use App\Factory\AdvertisementFactory;
 use App\Factory\CategoryFactory;
+use App\Factory\UserFactory;
 use App\Tests\Support\ApplicationTester;
 
 final class CRUDCest
@@ -15,6 +16,7 @@ final class CRUDCest
     {
         $category = CategoryFactory::createOne(['name' => 'Informatique']);
 
+        $I->amLoggedInAs(UserFactory::createOne());
         $I->amOnPage('/advertisement/new');
 
         $I->seeResponseCodeIsSuccessful();
@@ -36,6 +38,14 @@ final class CRUDCest
             'location' => 'Reims',
             'category' => $category,
         ]);
+    }
+
+    public function createRequiresAuthentication(ApplicationTester $I): void
+    {
+        $I->amOnPage('/advertisement/new');
+
+        $I->seeCurrentRouteIs('app_login');
+        $I->dontSee('Créer une nouvelle annonce', 'h1');
     }
 
     public function show(ApplicationTester $I): void

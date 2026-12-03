@@ -3,9 +3,11 @@
 {% block title %}{{ search is empty ? 'Liste des annonces' : 'Résultats pour « ' ~ search ~ ' »' }}{% endblock %}
 
 {% block body %}
-    <div class="text-end mb-3">
-        <a href="{{ path('app_advertisement_new') }}" class="btn btn-success">Créer une nouvelle annonce</a>
-    </div>
+    {% if app.user %}
+        <div class="text-end mb-3">
+            <a href="{{ path('app_advertisement_new') }}" class="btn btn-success">Créer une nouvelle annonce</a>
+        </div>
+    {% endif %}
 
     {{ include('advertisement/_list.html.twig', {
         title: search is empty ? 'Toutes les annonces' : 'Annonces correspondant à « ' ~ search ~ ' »',
