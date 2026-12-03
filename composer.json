@@ -56,6 +56,7 @@
         "symfony/web-link": "7.4.*",
         "symfony/yaml": "7.4.*",
         "symfonycasts/sass-bundle": "^0.10.0",
+        "twbs/bootstrap": "^5.3.9",
         "twig/extra-bundle": "^2.12|^3.24",
         "twig/twig": "^2.12|^3.28"
     },
@@ -99,6 +100,10 @@
         "start": [
             "Composer\\Config::disableProcessTimeout",
             "symfony serve"
+        ],
+        "sass": [
+            "Composer\\Config::disableProcessTimeout",
+            "php bin/console sass:build --watch"
         ],
         "db": [
             "php bin/console doctrine:database:drop --force --if-exists",
@@ -149,6 +154,7 @@
     },
     "scripts-descriptions": {
         "start": "Lance le serveur web de test Symfony",
+        "sass": "Compile les fichiers Sass à chaque modification",
         "test:phpcs": "Vérifie le style de code PHP avec PHP CS Fixer",
         "fix:phpcs": "Corrige le style de code PHP avec PHP CS Fixer",
         "test:phpstan": "Génère les classes Actor de Codeception puis vérifie le code PHP avec PHPStan",
