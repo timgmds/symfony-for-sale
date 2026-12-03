@@ -4,6 +4,7 @@ namespace App\DataFixtures;
 
 use App\Factory\AdvertisementFactory;
 use App\Story\CategoryStory;
+use App\Story\UserStory;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Common\DataFixtures\DependentFixtureInterface;
 use Doctrine\Common\DataFixtures\FixtureInterface;
@@ -15,7 +16,18 @@ class AdvertisementFixtures extends Fixture implements DependentFixtureInterface
     {
         AdvertisementFactory::createMany(
             500,
-            static fn (): array => ['category' => CategoryStory::getRandom('categories')]
+            static fn (): array => [
+                'category' => CategoryStory::getRandom('categories'),
+                'owner' => UserStory::getRandom('users'),
+            ]
+        );
+
+        AdvertisementFactory::createMany(
+            20,
+            static fn (): array => [
+                'category' => CategoryStory::getRandom('categories'),
+                'owner' => UserStory::get('user'),
+            ]
         );
     }
 
@@ -24,6 +36,6 @@ class AdvertisementFixtures extends Fixture implements DependentFixtureInterface
      */
     public function getDependencies(): array
     {
-        return [CategoryFixtures::class];
+        return [CategoryFixtures::class, UserFixtures::class];
     }
 }

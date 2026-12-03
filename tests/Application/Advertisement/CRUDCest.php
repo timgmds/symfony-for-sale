@@ -16,7 +16,9 @@ final class CRUDCest
     {
         $category = CategoryFactory::createOne(['name' => 'Informatique']);
 
-        $I->amLoggedInAs(UserFactory::createOne());
+        $user = UserFactory::createOne();
+
+        $I->amLoggedInAs($user);
         $I->amOnPage('/advertisement/new');
 
         $I->seeResponseCodeIsSuccessful();
@@ -37,6 +39,7 @@ final class CRUDCest
             'price' => 450,
             'location' => 'Reims',
             'category' => $category,
+            'owner' => $user,
         ]);
     }
 

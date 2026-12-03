@@ -9,6 +9,7 @@
        class="badge text-bg-primary text-decoration-none mb-3">
         {{ advertisement.category.name }}
     </a>
+    <span class="badge text-bg-accent1 mb-3">{{ advertisement.owner.firstname }}</span>
     <div class="d-flex gap-2 mb-4">
         <a href="{{ path('app_advertisement_edit', {id: advertisement.id}) }}" class="btn btn-warning">Modifier</a>
         {{ include('advertisement/_delete_form.html.twig') }}

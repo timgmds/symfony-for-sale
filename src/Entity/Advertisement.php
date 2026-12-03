@@ -49,6 +49,11 @@ class Advertisement
     #[Assert\NotNull]
     private ?Category $category = null;
 
+    #[ORM\ManyToOne(inversedBy: 'advertisements')]
+    #[ORM\JoinColumn(nullable: false)]
+    #[Gedmo\Blameable(on: 'create')]
+    private ?User $owner = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -134,6 +139,18 @@ class Advertisement
     public function setCategory(?Category $category): static
     {
         $this->category = $category;
+
+        return $this;
+    }
+
+    public function getOwner(): ?User
+    {
+        return $this->owner;
+    }
+
+    public function setOwner(?User $owner): static
+    {
+        $this->owner = $owner;
 
         return $this;
     }
