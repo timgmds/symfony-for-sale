@@ -4,6 +4,7 @@ namespace App\Repository;
 
 use App\Entity\User;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Component\Security\Core\Exception\UnsupportedUserException;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
@@ -33,28 +34,42 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
         $this->getEntityManager()->flush();
     }
 
-    //    /**
-    //     * @return User[] Returns an array of User objects
-    //     */
-    //    public function findByExampleField($value): array
-    //    {
-    //        return $this->createQueryBuilder('u')
-    //            ->andWhere('u.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->orderBy('u.id', 'ASC')
-    //            ->setMaxResults(10)
-    //            ->getQuery()
-    //            ->getResult()
-    //        ;
-    //    }
+    /**
+     * @return list<User>
+     */
+    public function findUnverifiedUsersSince(?int $days = null): array
+    {
+        /** @var list<User> $users */
+        $users = $this->createUnverifiedUsersSinceQueryBuilder($days)
+            ->orderBy('u.registeredAt', 'ASC')
+            ->getQuery()
+            ->getResult();
 
-    //    public function findOneBySomeField($value): ?User
-    //    {
-    //        return $this->createQueryBuilder('u')
-    //            ->andWhere('u.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->getQuery()
-    //            ->getOneOrNullResult()
-    //        ;
-    //    }
+        return $users;
+    }
+
+    public function deleteUnverifiedUsersSince(?int $days = null): int
+    {
+        /** @var int $deleted */
+        $deleted = $this->createUnverifiedUsersSinceQueryBuilder($days)
+            ->delete()
+            ->getQuery()
+            ->execute();
+
+        return $deleted;
+    }
+
+    private function createUnverifiedUsersSinceQueryBuilder(?int $days): QueryBuilder
+    {
+        $queryBuilder = $this->createQueryBuilder('u')
+            ->where('u.isVerified = false');
+
+        if (null !== $days) {
+            $queryBuilder
+                ->andWhere('u.registeredAt <= :limit')
+                ->setParameter('limit', new \DateTimeImmutable(sprintf('-%d days', $days)));
+        }
+
+        return $queryBuilder;
+    }
 }
