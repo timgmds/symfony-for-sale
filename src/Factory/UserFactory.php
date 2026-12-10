@@ -33,6 +33,7 @@ final class UserFactory extends PersistentObjectFactory
             'password' => 'test',
             'roles' => [],
             'isVerified' => true,
+            'registeredAt' => \DateTimeImmutable::createFromMutable(self::faker()->dateTimeBetween('-2 months', '-1 day')),
         ];
     }
 

@@ -35,5 +35,6 @@ final class UserStory extends Story
         ]));
 
         $this->addToPool('users', UserFactory::createMany(10));
+        $this->addToPool('unverified users', UserFactory::createMany(4, ['isVerified' => false]));
     }
 }
