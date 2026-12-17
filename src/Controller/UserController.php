@@ -20,7 +20,7 @@ final class UserController extends AbstractController
         #[MapQueryParameter(filter: \FILTER_VALIDATE_INT, options: ['min_range' => 1])] int $page = 1,
     ): Response {
         $advertisements = $paginator->paginate(
-            $advertisementRepository->queryByOwnerOrderedByDateWithCategory($user),
+            $advertisementRepository->queryByOwnerOrderedByDateWithCategoryAndLikes($user),
             $page,
         );
 

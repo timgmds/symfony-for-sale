@@ -30,7 +30,7 @@ final class AdvertisementController extends AbstractController
     ): Response {
         $search = trim($search);
         $advertisements = $paginator->paginate(
-            $advertisementRepository->queryAllOrderedByDateWithCategory($search),
+            $advertisementRepository->queryAllOrderedByDateWithCategoryAndLikes($search),
             $page,
         );
 
@@ -49,7 +49,7 @@ final class AdvertisementController extends AbstractController
         #[MapQueryParameter(filter: \FILTER_VALIDATE_INT, options: ['min_range' => 1])] int $page = 1,
     ): Response {
         $advertisements = $paginator->paginate(
-            $advertisementRepository->queryLikedByUserOrderedByDateWithCategory($user),
+            $advertisementRepository->queryLikedByUserOrderedByDateWithCategoryAndLikes($user),
             $page,
         );
 
@@ -81,7 +81,7 @@ final class AdvertisementController extends AbstractController
 
     #[Route('/{id}', name: 'app_advertisement_show', requirements: ['id' => '\d+'], methods: ['GET'])]
     public function show(
-        #[MapEntity(expr: 'repository.findOneByIdWithCategory(id)')] Advertisement $advertisement,
+        #[MapEntity(expr: 'repository.findOneByIdWithCategoryOwnerAndLikes(id)')] Advertisement $advertisement,
     ): Response {
         return $this->render('advertisement/show.html.twig', [
             'advertisement' => $advertisement,
@@ -92,7 +92,7 @@ final class AdvertisementController extends AbstractController
     #[IsGranted(AdvertisementVoter::EDIT, 'advertisement')]
     public function edit(
         Request $request,
-        #[MapEntity(expr: 'repository.findOneByIdWithCategory(id)')] Advertisement $advertisement,
+        #[MapEntity(expr: 'repository.findOneByIdWithCategoryOwnerAndLikes(id)')] Advertisement $advertisement,
         EntityManagerInterface $entityManager,
     ): Response {
         $form = $this->createForm(AdvertisementType::class, $advertisement);

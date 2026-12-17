@@ -37,7 +37,7 @@ final class CategoryController extends AbstractController
         #[MapQueryParameter(filter: \FILTER_VALIDATE_INT, options: ['min_range' => 1])] int $page = 1,
     ): Response {
         $advertisements = $paginator->paginate(
-            $advertisementRepository->queryByCategoryOrderedByDate($category),
+            $advertisementRepository->queryByCategoryOrderedByDateWithLikes($category),
             $page,
         );
 

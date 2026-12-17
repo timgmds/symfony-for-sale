@@ -22,11 +22,12 @@ class AdvertisementRepository extends ServiceEntityRepository
     /**
      * @return Query<int, Advertisement>
      */
-    public function queryAllOrderedByDateWithCategory(string $search = ''): Query
+    public function queryAllOrderedByDateWithCategoryAndLikes(string $search = ''): Query
     {
         $queryBuilder = $this->createQueryBuilder('a')
-            ->addSelect('c')
+            ->addSelect('c', 'likers')
             ->innerJoin('a.category', 'c')
+            ->leftJoin('a.likedBy', 'likers')
             ->orderBy('a.createdAt', 'DESC');
 
         if ('' !== $search) {
@@ -41,12 +42,13 @@ class AdvertisementRepository extends ServiceEntityRepository
     /**
      * @return Query<int, Advertisement>
      */
-    public function queryLikedByUserOrderedByDateWithCategory(User $user): Query
+    public function queryLikedByUserOrderedByDateWithCategoryAndLikes(User $user): Query
     {
         return $this->createQueryBuilder('a')
-            ->addSelect('c')
+            ->addSelect('c', 'likers')
             ->innerJoin('a.category', 'c')
             ->innerJoin('a.likedBy', 'liker')
+            ->leftJoin('a.likedBy', 'likers')
             ->where('liker = :user')
             ->setParameter('user', $user)
             ->orderBy('a.createdAt', 'DESC')
@@ -56,11 +58,12 @@ class AdvertisementRepository extends ServiceEntityRepository
     /**
      * @return Query<int, Advertisement>
      */
-    public function queryByOwnerOrderedByDateWithCategory(User $owner): Query
+    public function queryByOwnerOrderedByDateWithCategoryAndLikes(User $owner): Query
     {
         return $this->createQueryBuilder('a')
-            ->addSelect('c')
+            ->addSelect('c', 'likers')
             ->innerJoin('a.category', 'c')
+            ->leftJoin('a.likedBy', 'likers')
             ->where('a.owner = :owner')
             ->setParameter('owner', $owner)
             ->orderBy('a.createdAt', 'DESC')
@@ -70,20 +73,24 @@ class AdvertisementRepository extends ServiceEntityRepository
     /**
      * @return Query<int, Advertisement>
      */
-    public function queryByCategoryOrderedByDate(Category $category): Query
+    public function queryByCategoryOrderedByDateWithLikes(Category $category): Query
     {
         return $this->createQueryBuilder('a')
+            ->addSelect('likers')
+            ->leftJoin('a.likedBy', 'likers')
             ->where('a.category = :category')
             ->setParameter('category', $category)
             ->orderBy('a.createdAt', 'DESC')
             ->getQuery();
     }
 
-    public function findOneByIdWithCategory(int $id): ?Advertisement
+    public function findOneByIdWithCategoryOwnerAndLikes(int $id): ?Advertisement
     {
         return $this->createQueryBuilder('a')
-            ->addSelect('c')
+            ->addSelect('c', 'o', 'likers')
             ->innerJoin('a.category', 'c')
+            ->innerJoin('a.owner', 'o')
+            ->leftJoin('a.likedBy', 'likers')
             ->where('a.id = :id')
             ->setParameter('id', $id)
             ->getQuery()
