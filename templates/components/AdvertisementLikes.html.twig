@@ -1,4 +1,11 @@
-<span{{ attributes.defaults({class: 'text-danger'}) }}>
-    <i class="bi {{ this.likedByUser ? 'bi-heart-fill' : 'bi-heart' }}"></i>
-    {{ this.likesCount }}
+<span{{ attributes.defaults({class: 'text-body'}) }}>
+    {% if app.user %}
+        <button type="button" class="btn btn-link link-body-emphasis p-0 text-decoration-none" data-action="live#action" data-live-action-param="toggleLike" aria-label="J'aime">
+            <i class="bi {{ this.likedByUser ? 'bi-heart-fill' : 'bi-heart' }}"></i>
+            {{ this.likesCount }}
+        </button>
+    {% else %}
+        <i class="bi bi-heart"></i>
+        {{ this.likesCount }}
+    {% endif %}
 </span>
