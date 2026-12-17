@@ -1,0 +1,27 @@
+framework:
+    workflows:
+        advertisement:
+            type: state_machine
+            marking_store:
+                type: method
+                property: currentState
+            supports:
+                - App\Entity\Advertisement
+            initial_marking: !php/const App\Entity\Advertisement::STATE_DRAFT
+            places:
+                - !php/const App\Entity\Advertisement::STATE_DRAFT
+                - !php/const App\Entity\Advertisement::STATE_PUBLISHED
+                - !php/const App\Entity\Advertisement::STATE_CLOSED
+                - !php/const App\Entity\Advertisement::STATE_ARCHIVED
+            transitions:
+                - name: !php/const App\Entity\Advertisement::TRANSITION_PUBLISH
+                  from:
+                      - !php/const App\Entity\Advertisement::STATE_DRAFT
+                      - !php/const App\Entity\Advertisement::STATE_ARCHIVED
+                  to: !php/const App\Entity\Advertisement::STATE_PUBLISHED
+                - name: !php/const App\Entity\Advertisement::TRANSITION_CLOSE
+                  from: !php/const App\Entity\Advertisement::STATE_PUBLISHED
+                  to: !php/const App\Entity\Advertisement::STATE_CLOSED
+                - name: !php/const App\Entity\Advertisement::TRANSITION_ARCHIVE
+                  from: !php/const App\Entity\Advertisement::STATE_PUBLISHED
+                  to: !php/const App\Entity\Advertisement::STATE_ARCHIVED

@@ -13,6 +13,15 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\Entity(repositoryClass: AdvertisementRepository::class)]
 class Advertisement
 {
+    public const STATE_DRAFT = 'draft';
+    public const STATE_PUBLISHED = 'published';
+    public const STATE_CLOSED = 'closed';
+    public const STATE_ARCHIVED = 'archived';
+
+    public const TRANSITION_PUBLISH = 'publish';
+    public const TRANSITION_CLOSE = 'close';
+    public const TRANSITION_ARCHIVE = 'archive';
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
@@ -64,6 +73,9 @@ class Advertisement
     #[ORM\JoinColumn(onDelete: 'CASCADE')]
     #[ORM\InverseJoinColumn(onDelete: 'CASCADE')]
     private Collection $likedBy;
+
+    #[ORM\Column(length: 20)]
+    private string $currentState = self::STATE_DRAFT;
 
     public function __construct()
     {
@@ -198,5 +210,17 @@ class Advertisement
     public function isLikedBy(User $user): bool
     {
         return $this->likedBy->contains($user);
+    }
+
+    public function getCurrentState(): string
+    {
+        return $this->currentState;
+    }
+
+    public function setCurrentState(string $currentState): static
+    {
+        $this->currentState = $currentState;
+
+        return $this;
     }
 }
