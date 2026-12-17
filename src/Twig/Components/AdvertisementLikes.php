@@ -4,8 +4,10 @@ namespace App\Twig\Components;
 
 use App\Entity\Advertisement;
 use App\Entity\User;
+use App\Security\Voter\AdvertisementVoter;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\SecurityBundle\Security;
+use Symfony\Component\Security\Core\Exception\AccessDeniedException;
 use Symfony\UX\LiveComponent\Attribute\AsLiveComponent;
 use Symfony\UX\LiveComponent\Attribute\LiveAction;
 use Symfony\UX\LiveComponent\Attribute\LiveProp;
@@ -42,8 +44,8 @@ final class AdvertisementLikes
     {
         $user = $this->security->getUser();
 
-        if (!$user instanceof User) {
-            return;
+        if (!$user instanceof User || !$this->security->isGranted(AdvertisementVoter::LIKE, $this->advertisement)) {
+            throw new AccessDeniedException();
         }
 
         if ($this->advertisement->isLikedBy($user)) {

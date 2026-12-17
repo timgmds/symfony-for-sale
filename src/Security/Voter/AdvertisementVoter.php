@@ -15,10 +15,11 @@ final class AdvertisementVoter extends Voter
 {
     public const EDIT = 'ADVERTISEMENT_EDIT';
     public const DELETE = 'ADVERTISEMENT_DELETE';
+    public const LIKE = 'ADVERTISEMENT_LIKE';
 
     protected function supports(string $attribute, mixed $subject): bool
     {
-        return in_array($attribute, [self::EDIT, self::DELETE], true)
+        return in_array($attribute, [self::EDIT, self::DELETE, self::LIKE], true)
             && $subject instanceof Advertisement;
     }
 
@@ -34,6 +35,7 @@ final class AdvertisementVoter extends Voter
 
         return match ($attribute) {
             self::EDIT, self::DELETE => $subject->getOwner() === $user,
+            self::LIKE => $subject->getOwner() !== $user,
             default => false,
         };
     }

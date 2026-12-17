@@ -1,6 +1,6 @@
 <span{{ attributes.defaults({class: 'text-body'}) }}>
     {% if app.user %}
-        <button type="button" class="btn btn-link link-body-emphasis p-0 text-decoration-none" data-action="live#action" data-live-action-param="toggleLike" aria-label="J'aime">
+        <button type="button" class="btn btn-link link-body-emphasis p-0 text-decoration-none border-0" data-action="live#action" data-live-action-param="toggleLike" aria-label="J'aime" {{ is_granted('ADVERTISEMENT_LIKE', advertisement) ? '' : 'disabled' }}>
             <i class="bi {{ this.likedByUser ? 'bi-heart-fill' : 'bi-heart' }}"></i>
             {{ this.likesCount }}
         </button>
