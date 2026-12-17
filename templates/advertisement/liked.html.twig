@@ -1,0 +1,10 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Annonces préférées{% endblock %}
+
+{% block body %}
+    {{ include('advertisement/_list.html.twig', {
+        title: 'Annonces préférées',
+        advertisements: advertisements,
+    }) }}
+{% endblock %}

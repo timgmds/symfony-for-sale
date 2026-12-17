@@ -37,6 +37,9 @@
                     <li class="nav-item">
                         <a class="nav-link {{ app.current_route == 'app_user_advertisements' and app.request.attributes.get('id') == app.user.id ? 'active' : '' }}" href="{{ path('app_user_advertisements', {id: app.user.id}) }}">Mes annonces</a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ app.current_route == 'app_advertisement_liked' ? 'active' : '' }}" href="{{ path('app_advertisement_liked') }}">Annonces préférées</a>
+                    </li>
                 {% endif %}
             </ul>
             <form class="d-flex" role="search" action="{{ path('app_advertisement_index') }}" method="get">

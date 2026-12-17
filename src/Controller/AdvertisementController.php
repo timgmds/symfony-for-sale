@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use App\Entity\Advertisement;
+use App\Entity\User;
 use App\Form\AdvertisementType;
 use App\Repository\AdvertisementRepository;
 use App\Security\Voter\AdvertisementVoter;
@@ -14,6 +15,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\CurrentUser;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[Route('/advertisement')]
@@ -35,6 +37,24 @@ final class AdvertisementController extends AbstractController
         return $this->render('advertisement/index.html.twig', [
             'advertisements' => $advertisements,
             'search' => $search,
+        ]);
+    }
+
+    #[Route('/liked', name: 'app_advertisement_liked', methods: ['GET'])]
+    #[IsGranted('IS_AUTHENTICATED')]
+    public function liked(
+        AdvertisementRepository $advertisementRepository,
+        PaginatorInterface $paginator,
+        #[CurrentUser] User $user,
+        #[MapQueryParameter(filter: \FILTER_VALIDATE_INT, options: ['min_range' => 1])] int $page = 1,
+    ): Response {
+        $advertisements = $paginator->paginate(
+            $advertisementRepository->queryLikedByUserOrderedByDateWithCategory($user),
+            $page,
+        );
+
+        return $this->render('advertisement/liked.html.twig', [
+            'advertisements' => $advertisements,
         ]);
     }
 

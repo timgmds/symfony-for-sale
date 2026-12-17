@@ -41,6 +41,21 @@ class AdvertisementRepository extends ServiceEntityRepository
     /**
      * @return Query<int, Advertisement>
      */
+    public function queryLikedByUserOrderedByDateWithCategory(User $user): Query
+    {
+        return $this->createQueryBuilder('a')
+            ->addSelect('c')
+            ->innerJoin('a.category', 'c')
+            ->innerJoin('a.likedBy', 'liker')
+            ->where('liker = :user')
+            ->setParameter('user', $user)
+            ->orderBy('a.createdAt', 'DESC')
+            ->getQuery();
+    }
+
+    /**
+     * @return Query<int, Advertisement>
+     */
     public function queryByOwnerOrderedByDateWithCategory(User $owner): Query
     {
         return $this->createQueryBuilder('a')
