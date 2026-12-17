@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\AdvertisementRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Mapping\Annotation as Gedmo;
@@ -53,6 +55,20 @@ class Advertisement
     #[ORM\JoinColumn(nullable: false)]
     #[Gedmo\Blameable(on: 'create')]
     private ?User $owner = null;
+
+    /**
+     * @var Collection<int, User>
+     */
+    #[ORM\ManyToMany(targetEntity: User::class, inversedBy: 'likedAdvertisements')]
+    #[ORM\JoinTable(name: 'advertisement_like')]
+    #[ORM\JoinColumn(onDelete: 'CASCADE')]
+    #[ORM\InverseJoinColumn(onDelete: 'CASCADE')]
+    private Collection $likedBy;
+
+    public function __construct()
+    {
+        $this->likedBy = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {
@@ -153,5 +169,34 @@ class Advertisement
         $this->owner = $owner;
 
         return $this;
+    }
+
+    /**
+     * @return Collection<int, User>
+     */
+    public function getLikedBy(): Collection
+    {
+        return $this->likedBy;
+    }
+
+    public function addLikedBy(User $user): static
+    {
+        if (!$this->likedBy->contains($user)) {
+            $this->likedBy->add($user);
+        }
+
+        return $this;
+    }
+
+    public function removeLikedBy(User $user): static
+    {
+        $this->likedBy->removeElement($user);
+
+        return $this;
+    }
+
+    public function isLikedBy(User $user): bool
+    {
+        return $this->likedBy->contains($user);
     }
 }

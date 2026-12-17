@@ -64,9 +64,24 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[Gedmo\Timestampable(on: 'create')]
     private ?\DateTimeImmutable $registeredAt = null;
 
+    /**
+     * @var Collection<int, Advertisement>
+     */
+    #[ORM\ManyToMany(targetEntity: Advertisement::class, mappedBy: 'likedBy')]
+    private Collection $likedAdvertisements;
+
     public function __construct()
     {
         $this->advertisements = new ArrayCollection();
+        $this->likedAdvertisements = new ArrayCollection();
+    }
+
+    /**
+     * @return Collection<int, Advertisement>
+     */
+    public function getLikedAdvertisements(): Collection
+    {
+        return $this->likedAdvertisements;
     }
 
     /**
