@@ -26,6 +26,7 @@ final class AdvertisementFactory extends PersistentProxyObjectFactory
             'updatedAt' => null,
             'category' => CategoryFactory::new(),
             'owner' => UserFactory::new(),
+            'currentState' => Advertisement::STATE_PUBLISHED,
         ];
     }
 }

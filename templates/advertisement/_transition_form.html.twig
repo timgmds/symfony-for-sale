@@ -1,0 +1,4 @@
+<form method="post" action="{{ path('app_advertisement_' ~ transition, {id: advertisement.id}) }}"{% if confirm is defined %} onsubmit="return confirm('{{ confirm|e('js') }}');"{% endif %} class="d-inline-block">
+    <input type="hidden" name="_token" value="{{ csrf_token(transition ~ advertisement.id) }}">
+    <button class="btn {{ button_class }}">{{ label }}</button>
+</form>

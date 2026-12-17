@@ -15,12 +15,39 @@
        class="badge text-bg-accent1 text-decoration-none mb-3">
         {{ advertisement.owner.firstname }}
     </a>
+    {% if advertisement.currentState == 'draft' %}
+        <span class="badge text-bg-secondary mb-3">Brouillon</span>
+    {% elseif advertisement.currentState == 'archived' %}
+        <span class="badge text-bg-secondary mb-3">Archivée</span>
+    {% endif %}
     <div class="d-flex gap-2 mb-4">
         {% if is_granted('ADVERTISEMENT_EDIT', advertisement) %}
             <a href="{{ path('app_advertisement_edit', {id: advertisement.id}) }}" class="btn btn-warning">Modifier</a>
         {% endif %}
         {% if is_granted('ADVERTISEMENT_DELETE', advertisement) %}
             {{ include('advertisement/_delete_form.html.twig') }}
+        {% endif %}
+        {% if is_granted('ADVERTISEMENT_PUBLISH', advertisement) %}
+            {{ include('advertisement/_transition_form.html.twig', {
+                transition: 'publish',
+                label: advertisement.currentState == 'archived' ? 'Republier' : 'Publier',
+                button_class: 'btn-success',
+            }) }}
+        {% endif %}
+        {% if is_granted('ADVERTISEMENT_ARCHIVE', advertisement) %}
+            {{ include('advertisement/_transition_form.html.twig', {
+                transition: 'archive',
+                label: 'Archiver',
+                button_class: 'btn-secondary',
+            }) }}
+        {% endif %}
+        {% if is_granted('ADVERTISEMENT_CLOSE', advertisement) %}
+            {{ include('advertisement/_transition_form.html.twig', {
+                transition: 'close',
+                label: 'Terminer',
+                button_class: 'btn-dark',
+                confirm: 'Une annonce terminée ne peut plus être modifiée ni consultée. Continuer ?',
+            }) }}
         {% endif %}
     </div>
 

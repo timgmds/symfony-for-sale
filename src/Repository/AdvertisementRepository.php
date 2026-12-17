@@ -7,6 +7,7 @@ use App\Entity\Category;
 use App\Entity\User;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\Query;
+use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
@@ -24,7 +25,7 @@ class AdvertisementRepository extends ServiceEntityRepository
      */
     public function queryAllOrderedByDateWithCategoryAndLikes(string $search = ''): Query
     {
-        $queryBuilder = $this->createQueryBuilder('a')
+        $queryBuilder = $this->createPublishedQueryBuilder()
             ->addSelect('c', 'likers')
             ->innerJoin('a.category', 'c')
             ->leftJoin('a.likedBy', 'likers')
@@ -32,7 +33,7 @@ class AdvertisementRepository extends ServiceEntityRepository
 
         if ('' !== $search) {
             $queryBuilder
-                ->where('LOWER(a.title) LIKE :search OR LOWER(a.description) LIKE :search')
+                ->andWhere('LOWER(a.title) LIKE :search OR LOWER(a.description) LIKE :search')
                 ->setParameter('search', '%'.mb_strtolower($search).'%');
         }
 
@@ -44,12 +45,12 @@ class AdvertisementRepository extends ServiceEntityRepository
      */
     public function queryLikedByUserOrderedByDateWithCategoryAndLikes(User $user): Query
     {
-        return $this->createQueryBuilder('a')
+        return $this->createPublishedQueryBuilder()
             ->addSelect('c', 'likers')
             ->innerJoin('a.category', 'c')
             ->innerJoin('a.likedBy', 'liker')
             ->leftJoin('a.likedBy', 'likers')
-            ->where('liker = :user')
+            ->andWhere('liker = :user')
             ->setParameter('user', $user)
             ->orderBy('a.createdAt', 'DESC')
             ->getQuery();
@@ -60,11 +61,28 @@ class AdvertisementRepository extends ServiceEntityRepository
      */
     public function queryByOwnerOrderedByDateWithCategoryAndLikes(User $owner): Query
     {
+        return $this->createPublishedQueryBuilder()
+            ->addSelect('c', 'likers')
+            ->innerJoin('a.category', 'c')
+            ->leftJoin('a.likedBy', 'likers')
+            ->andWhere('a.owner = :owner')
+            ->setParameter('owner', $owner)
+            ->orderBy('a.createdAt', 'DESC')
+            ->getQuery();
+    }
+
+    /**
+     * @return Query<int, Advertisement>
+     */
+    public function queryDraftsByOwnerOrderedByDateWithCategoryAndLikes(User $owner): Query
+    {
         return $this->createQueryBuilder('a')
             ->addSelect('c', 'likers')
             ->innerJoin('a.category', 'c')
             ->leftJoin('a.likedBy', 'likers')
-            ->where('a.owner = :owner')
+            ->where('a.currentState = :state')
+            ->andWhere('a.owner = :owner')
+            ->setParameter('state', Advertisement::STATE_DRAFT)
             ->setParameter('owner', $owner)
             ->orderBy('a.createdAt', 'DESC')
             ->getQuery();
@@ -75,10 +93,10 @@ class AdvertisementRepository extends ServiceEntityRepository
      */
     public function queryByCategoryOrderedByDateWithLikes(Category $category): Query
     {
-        return $this->createQueryBuilder('a')
+        return $this->createPublishedQueryBuilder()
             ->addSelect('likers')
             ->leftJoin('a.likedBy', 'likers')
-            ->where('a.category = :category')
+            ->andWhere('a.category = :category')
             ->setParameter('category', $category)
             ->orderBy('a.createdAt', 'DESC')
             ->getQuery();
@@ -95,5 +113,12 @@ class AdvertisementRepository extends ServiceEntityRepository
             ->setParameter('id', $id)
             ->getQuery()
             ->getOneOrNullResult();
+    }
+
+    private function createPublishedQueryBuilder(): QueryBuilder
+    {
+        return $this->createQueryBuilder('a')
+            ->where('a.currentState = :state')
+            ->setParameter('state', Advertisement::STATE_PUBLISHED);
     }
 }

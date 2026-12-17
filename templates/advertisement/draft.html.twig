@@ -1,0 +1,10 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes brouillons{% endblock %}
+
+{% block body %}
+    {{ include('advertisement/_list.html.twig', {
+        title: 'Mes brouillons',
+        advertisements: advertisements,
+    }) }}
+{% endblock %}

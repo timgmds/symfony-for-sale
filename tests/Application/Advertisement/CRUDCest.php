@@ -32,7 +32,8 @@ final class CRUDCest
         $I->click('Enregistrer');
 
         $I->seeResponseCodeIsSuccessful();
-        $I->seeCurrentRouteIs('app_advertisement_index');
+        $I->seeCurrentRouteIs('app_advertisement_draft');
+        $I->see('Ordinateur portable récent', '.card-title');
         $I->seeInRepository(Advertisement::class, [
             'title' => 'Ordinateur portable récent',
             'description' => 'Ordinateur portable en très bon état, peu servi.',
@@ -40,6 +41,7 @@ final class CRUDCest
             'location' => 'Reims',
             'category' => $category,
             'owner' => $user,
+            'currentState' => Advertisement::STATE_DRAFT,
         ]);
     }
 
@@ -120,7 +122,10 @@ final class CRUDCest
     public function delete(ApplicationTester $I): void
     {
         $owner = UserFactory::createOne();
-        $advertisement = AdvertisementFactory::createOne(['owner' => $owner]);
+        $advertisement = AdvertisementFactory::createOne([
+            'owner' => $owner,
+            'currentState' => Advertisement::STATE_DRAFT,
+        ]);
         $id = $advertisement->getId();
 
         $I->amLoggedInAs($owner);

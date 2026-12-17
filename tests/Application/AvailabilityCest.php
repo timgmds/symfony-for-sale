@@ -43,6 +43,7 @@ final class AvailabilityCest
             ['url' => '/advertisement'],
             ['url' => '/advertisement/new'],
             ['url' => '/advertisement/liked'],
+            ['url' => '/advertisement/draft'],
             ['url' => '/advertisement/{advertisement}'],
             ['url' => '/advertisement/{advertisement}/edit'],
             ['url' => '/category'],
