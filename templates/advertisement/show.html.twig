@@ -5,6 +5,8 @@
 {% block body %}
     <h1>{{ advertisement.title }}</h1>
 
+    <p><twig:AdvertisementLikes :advertisement="advertisement"/></p>
+
     <a href="{{ path('app_category_show', {id: advertisement.category.id}) }}"
        class="badge text-bg-primary text-decoration-none mb-3">
         {{ advertisement.category.name }}

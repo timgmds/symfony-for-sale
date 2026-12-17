@@ -20,6 +20,7 @@
                     <a href="{{ path('app_advertisement_show', {id: advert.id}) }}" class="btn btn-outline-primary btn-sm">
                         Voir l'annonce
                     </a>
+                    <twig:AdvertisementLikes :advertisement="advert"/>
                     {% if advert.createdAt is not null %}
                         <small class="text-muted">{{ advert.createdAt|date('d/m/Y') }}</small>
                     {% endif %}
