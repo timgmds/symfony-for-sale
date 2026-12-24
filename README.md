@@ -1,11 +1,29 @@
-# MR 515 - Symfony for Sale
-___
-### Développement Web Avancé
+# Symfony for Sale
 
-## Auteur(s)
+[![Vérifications](https://github.com/timgmds/symfony-for-sale/actions/workflows/verifications.yml/badge.svg)](https://github.com/timgmds/symfony-for-sale/actions/workflows/verifications.yml)
 
-* Nathan Gross
-* Timoti Gomes Dos Santos
+Site de petites annonces en **Symfony 7.4** et PHP 8.4, réalisé à deux par Nathan Gross et Timoti Gomes Dos Santos
+pour le module de développement web avancé du BUT Informatique (IUT de Reims, 2026).
+
+## Ce que fait l'application
+
+- **Annonces** : création, modification, suppression, recherche, pagination, classement par catégorie.
+- **Comptes** : inscription, confirmation de l'adresse par e-mail, connexion. Seul l'auteur d'une annonce peut la modifier ou la supprimer.
+- **Favoris** : un cœur qui réagit sans recharger la page (Live Component).
+- **Publication** : une annonce passe de brouillon à publiée, archivée ou close (composant Workflow).
+- **Entretien** : `app:purge-registration` supprime les inscriptions jamais confirmées.
+
+## Qui a fait quoi
+
+| Nathan Gross | Timoti Gomes Dos Santos |
+| --- | --- |
+| Catégories et leurs données factices | Pagination et requêtes regroupées par jointure |
+| Mise en place de Codeception, tests de la liste | Outils de qualité, intégration continue, tests du CRUD |
+| Recherche dans les annonces | Comptes, connexion, droits de l'auteur (Voter) |
+| Thème Bootstrap compilé en Sass | Inscription et confirmation par e-mail, purge des comptes |
+| Circuit de publication (Workflow) | Favoris (Twig et Live Components) |
+
+L'historique Git a été repris du GitLab de l'IUT ; seules les adresses e-mail en ont été retirées.
 
 ## Installation / Configuration
 
@@ -94,3 +112,9 @@ GrumPHP vérifie chaque commit :
   (exemple : `feat(category): add category badge`) ;
 - le code ne doit pas contenir `dump(`, `var_dump(`, `print_r(`, `die(`, `exit(` ou `exit;` ;
 - PHP CS Fixer, PHPStan, Twig CS Fixer et le lint YAML doivent passer.
+
+Les mêmes contrôles tournent à chaque envoi, sur GitHub Actions.
+
+## Droits
+
+Projet d'études de Nathan Gross et Timoti Gomes Dos Santos : le code est consultable, sans licence de réutilisation.
