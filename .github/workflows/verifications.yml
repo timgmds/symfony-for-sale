@@ -1,0 +1,29 @@
+name: Vérifications
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Style, types et tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: intl, pdo_sqlite
+          coverage: none
+      - name: Dépendances
+        run: composer install --no-interaction --no-progress
+      - name: Feuille de style
+        run: php bin/console sass:build
+      - name: Style PHP et Twig, PHPStan, YAML, tests Codeception
+        run: composer test
